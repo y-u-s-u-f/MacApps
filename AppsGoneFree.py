@@ -1,7 +1,11 @@
 import requests
 from bs4 import BeautifulSoup
 import json
+import os
 from datetime import datetime
+from dotenv import load_dotenv
+
+load_dotenv()
 
 date_string = datetime.now().strftime("%Y-%m-%d")
 
@@ -23,7 +27,7 @@ def get_free_apps():
     return app_list
 
 def send_to_discord(app_list):
-    webhook_url = "REMOVED_WEBHOOK_URL"
+    webhook_url = os.getenv('APPS_GONE_FREE_WEBHOOK_URL')
     data = {}
     data["embeds"] = []
     embed = {}
